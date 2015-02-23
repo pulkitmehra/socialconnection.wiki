@@ -1,4 +1,4 @@
-### Design Overview
+# Design Overview
 
 ***
 
@@ -37,7 +37,7 @@ Which Implemetation to be used is decided by Spring profile. Use `-Dsocial.conne
 
 MOdel
 
-### Neo4j Repository Implementation
+# Neo4j Repository Implementation
 
 Spring data is used for accessing Graph database. Spring provides `Neo4jTemplate` class which takes care of CRUD operations and transactions. It has SQL like Cypher languages for traversing graph. See `Neo4jPersonRepository `class.
 
@@ -46,9 +46,10 @@ Below is the sample cypher for accessing person nodes
 `MATCH p = shortestPath((from:PERSON) - [:KNOWS*]- (to:PERSON) ) `
 `WHERE from.name={fromName} AND to.name={toName} return p`
 
-### Home grown Graph Implementation
+# Home grown Graph Implementation
 
 A simple Graph implementation backed up by Adjacency list.For traversing graph Breadth First Search is used.
+
 Note: Implementation does not support duplicate nodes.
 
 Below is the model diagram.
@@ -56,6 +57,13 @@ Below is the model diagram.
 DIAGRAM
 
 ### socialconnection-services
+
+A service facade abstracting Repositories. This layer also manages transaction and do validation.
+
+This layer is capable of throwing
+
+* UnknownPersonException
+* PersonServiceException
 
 
 
