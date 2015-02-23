@@ -83,7 +83,7 @@ For exception handling, spring's `@ControllerAdvice` is used. It coverts Excepti
 
 This modules collect all the jars and form a deploy-able WAR archieve. Its based on Servlet 3.0 and has class based deployment descriptor. See `WebAppConfig`.
 
-## Testing
+# Testing
 
 Automated testing is one of the main factor for deciding, whether an application is maintainable or not. Continuous and fast turn around time of test results, helps in fast DEV cycles and stable releases. TDD and BDD are the gold standards in software development. For faster feedback and regression cycles, continuous deployment (Jenkins) and Dev-ops (Chef, Ansible etc) are used. Generally a good testing strategy contains a continuous testing and deployment pipelines.
 
