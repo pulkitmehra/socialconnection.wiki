@@ -83,7 +83,7 @@ This modules collect all the jars and form a deploy-able WAR achieve. Its based 
 
 ## Testing
 
-Automated testing is one of the main factor which decides whether application is maintainable or not. Continuous and fast Regression turn around time help in fast DEV cycles and stable releases. TDD and BDD are the gold standards in software development.
+Automated testing is one of the main factor which decides whether application is maintainable or not. Continuous and fast Regression turn around time help in fast DEV cycles and stable releases. TDD and BDD are the gold standards in software development.For faster feedback and regression cycles Continuous deployment using tools like Jenkins and Dev-ops (Chef, Ansible etc) are used. Generally a good testing strategy results in building continuous testing and deployment pipelines.
 
 There are different level of TEST strategy. Following are the strategies used by Social-Connection web application
 
@@ -94,19 +94,52 @@ For quicker feedback and testing unit of code in isolation, `JUnits `are used. J
 soc
 
 * socialconnection-core, core does not have any logic and has simple models and interfaces,So no unit testing is done
-
 * socialconnection-data, Embedded Graph database is used for running test in isolation.
-
 * socialconnection-services, Mockito is used for isolating service with underlying layers
-
 * socialconnection-web, Spring-test and Mockito is used for testing controllers.
-
-* socialconnection-webapp, Not required as module prepares WAR only
+* socialconnection-webapp, Not required as module prepares WAR only.
 
 
 ### Functional Testing
 
 Unit testing is for faster feed back cycles and for testing unit of code in isolation. It does not give a feed back as a collection of classes, working together as functionality. Functional test cases are written to describe the functional scenario and test collection of code producing a working software.
 
-SocialConnection application used Groovy Spock for writing functional test cases.
+Social-Connection application used [Spock](https://code.google.com/p/spock/)for writing functional test cases.It describes test scenario in a more descriptive way. Functional test call on `PersonService `facade to test business logic.It uses Given, When , Then terminology for writing functional test case. Social-Connection uses Gradle for running Functional Test cases.Here is the code snippet, 
 
+ ` def "Get all person in social connection"(){`
+        `List<Person> persons`
+
+        `given:`
+        `"Persons are already added to the social connection graph"`
+        `persons = dataBuilder.addPersonsToDB()`
+
+        `when:`
+        `"Caller request list of all the persons in the graph"`
+        `persons = personService.getPersons()`
+
+        `then:`
+        `"Caller should get the list of persons"`
+        `assert persons == old(persons)`
+  `}`
+
+
+
+### UAT Testing
+
+Functional test cases is used on the API level. For testing application through Adapters interfaces like REST UAT test cases are used. Social-Connection application use BDD style UAT test cases. As per Domain driven design, the complexity always reside in domain and domain scenario should be transform into working Acceptance test.
+
+Social-Connection uses Cucumber for writing BDD style test cases. Cucumber defines test cases in simple English.These test case use Spring's RestTemplate to invoke Social-Connection REST service. UAT test cases runs on actual environment and has a dependency of running and deploying application before running test cases. For achieving the same Dev-Ops tools like Vagrant and Ansible is used. Social-Connection uses Gradle build tool for running UAT test case Following is the snippet of feature file
+
+`#`
+`# Positive UAT Feature scenarion of Social connection.`
+`#`
+`Feature: Social Connection UAT positive cases`
+
+  `Scenario: Fetching list of persons from social connection`
+    `Given I have a REST Client and base url`
+    `When I send a GET all person request to URL "/api/social/1.0/person" with accept header "application/json"`
+    `Then I should get list of Persons as JSON response with status 200`
+    `And The List size should be 7`
+
+
+## Read deployment details, Deployment-Wiki
