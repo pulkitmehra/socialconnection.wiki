@@ -79,6 +79,10 @@ This is an Adapter layer which exposes business logic as REST APIs. Spring MVC f
 
 For exception handling, spring's `@ControllerAdvice` is used. It coverts Exception class into JSON/XML Error Response. Adapter are capable of responding in XML and JSON. Adapters evaluates  `ACCEPT `header to find out the desired response format(JSON/XML). This module also initialize a small data and insert it in Neo4j DB during server bootstrap, see class `PostContextDataInitializer`. This module also fuses Spring's Application-Context and Web-Application-Context.
 
+A summary sequence diagram
+
+![Sequence](http://s29.postimg.org/ptyxlmpuv/seq.png)
+
 ### socialconnection-webapp
 
 This modules collect all the jars and form a deploy-able WAR archieve. Its based on Servlet 3.0 and has class based deployment descriptor. See `WebAppConfig`.
