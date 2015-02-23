@@ -47,3 +47,16 @@ Below is the sample cypher for accessing person nodes
 `WHERE from.name={fromName} AND to.name={toName} return p`
 
 ### Home grown Graph Implementation
+
+A simple Graph implementation backed up by Adjacency list.For traversing graph Breadth First Search is used.
+Note: Implementation does not support duplicate nodes.
+
+Below is the model diagram.
+
+DIAGRAM
+
+### socialconnection-services
+
+
+
+
