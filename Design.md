@@ -77,7 +77,7 @@ This layer is capable of throwing following exceptions to the caller
 
 This is an Adapter layer which exposes business logic as REST APIs. Spring MVC framework is used to expose beans as REST web-services. All view transfer object resides in this module.
 
-For exception handling, spring's `@ControllerAdvice` is used. It coverts Exception class into JSON/XML Error Response. Adapter are capable of responding in XML and JSON. Adapters evaluates  `ACCEPT `header to find out the desired response format(JSON/XML). This module also initialize a small data and insert it in Neo4j DB during server bootstrap, see class `PostContextDataInitializer`. This module also fuses Spring's Application-Context and Web-Application-Context.
+For exception handling, spring's `@ControllerAdvice` is used. It coverts Exception class into JSON/XML Error Response. Social-Connection Adapters are capable of responding in XML and JSON. Adapters evaluates  `ACCEPT `header to find out the desired response format(JSON/XML). During server bootstrap, this module initializes a small data set or person and insert it into Neo4j DB, see class `PostContextDataInitializer`. This module also fuses Spring's Application-Context and Web-Application-Context.
 
 A summary sequence diagram
 
@@ -85,13 +85,13 @@ A summary sequence diagram
 
 ### socialconnection-webapp
 
-This modules collect all the jars and form a deploy-able WAR archieve. Its based on Servlet 3.0 and has class based deployment descriptor. See `WebAppConfig`.
+This modules collect all the jars and form a deploy-able WAR archieve. Its based on Servlet 3.0 and has class deployment descriptor as java class. See `WebAppConfig`.
 
 # Testing
 
-Automated testing is one of the main factor for deciding, whether an application is maintainable or not. Continuous and fast turn around time of test results, helps in fast DEV cycles and stable releases. TDD and BDD are the gold standards in software development. For faster feedback and regression cycles, continuous deployment (Jenkins) and Dev-ops (Chef, Ansible etc) are used. Generally a good testing strategy contains a continuous testing and deployment pipelines.
+Automated testing is important for regressing software. Continuous and fast turn around time of test results, helps in fast DEV cycles and stable releases. TDD and BDD are the gold standards in software development. For faster feedback and regression cycles, continuous deployment (Jenkins) and Dev-ops (Chef, Ansible etc) are used. Generally, a good testing strategy contains continuous testing and deployment pipelines.
 
-There are different TEST strategy used in Social-Connection application. Following are the strategies
+There are different TEST strategies in Social-Connection application.
 
 ### Unit Testing
 
@@ -99,18 +99,18 @@ For quicker feedback cycle for DEV and testing unit of code in isolation, `JUnit
 
 soc
 
-* socialconnection-core, core does not contain any logic. It has simple model classes and interfaces, So no unit testing is done.
-* socialconnection-data, Embedded Graph database is used for running database test in isolation.
-* socialconnection-services, Mocking framework (Mockito) is used for isolating service from underlying dependencies.
-* socialconnection-web, Spring-test and Mockito is used for testing controller adapters.
-* socialconnection-webapp, This module prepares WAR only, so no unit testing is required.
+* Socialconnection-core: Core does not contain any business logic. It has simple model classes and interfaces, So no unit testing is done.
+* Socialconnection-data: Embedded Graph database is used for running DB test.
+* Socialconnection-services: Mocking framework (Mockito) is used for isolating underlying layers and dependencies.
+* Socialconnection-web: Spring-test and Mockito is used for testing controller adapters.
+* Socialconnection-webapp: This module prepares WAR only, so no unit testing is required.
 
 
 ### Functional Testing
 
-Unit testing is for faster feed back cycles for DEVS and test unit of code in isolation. It does not give feed back on functional level or group of classes working together. Functional test cases are written to describe the functional scenario and test collection of classes producing a working software.
+Unit testing is for faster feed back cycles for DEVS. It only test a single unit of code in isolation. It does not give feed back on functional level or group of classes working together. Functional test cases are written on functionality or feature level. It test collection of classes working together.
 
-Social-Connection application uses Groovy's [Spock](https://code.google.com/p/spock/) for writing functional test cases.It describes test scenario in a more descriptive way. Functional test uses `PersonService `facade to test business logic. It uses Given, When , Then terminology. Social-Connection uses Gradle for running Functional Test cases. Here is the code snippet, 
+Social-Connection application uses Groovy's [Spock](https://code.google.com/p/spock/) for writing functional test cases. It describes test scenario in a more descriptive way. It uses Given, When , Then terminology. Functional test uses `PersonService `facade to test business logic.  Social-Connection uses Gradle for running Functional test cases. Here is the code snippet of FT, 
 
  ` def "Get all person in social connection"(){`
         `List<Person> persons`
@@ -132,9 +132,11 @@ Social-Connection application uses Groovy's [Spock](https://code.google.com/p/sp
 
 ### UAT Testing
 
-Functional test cases is used on API level. For testing application through Adapters interfaces like REST web services, UAT test cases are written. It runs on actual software and using the same way as end user would use it after release. Social-Connection application use BDD style UAT test cases. As per Domain driven design, the complexity always reside in domain and domain scenario should be transform into working Acceptance test.
+Functional test cases are written on API level. For testing application through real interfaces like REST web services, UAT test cases are written. It runs on actual software and using the same way as end user would use it after release. UAT test cases runs on actual environment and has a per-requisite of running and deploying application before testing.
 
-Social-Connection uses Cucumber for writing BDD style test cases. Cucumber defines test cases in simple English. UAT test case use Spring's RestTemplate to invoke Social-Connection REST web services. UAT test cases runs on actual environment and has a per-requisite of running and deploying application before testing. For achieving the same, Dev-Ops tools like Vagrant is used. Social-Connection uses Gradle build tool for running UAT test case. Following is the snippet of feature file
+Social-Connection application use BDD style UAT test cases. As per Domain driven design, the complexity always reside in domain and domain scenario should be transform into working Acceptance test.
+
+Social-Connection uses Cucumber for writing BDD style test cases. Cucumber defines test cases in simple English. UAT test case use Spring's RestTemplate to invoke REST web services. For deploying application, Dev-Ops tool i.e. Vagrant, is used. Social-Connection uses Gradle build tool for running UAT test case. Following is the snippet of feature file
 
 `#`
 `Feature: Social Connection UAT positive cases`
@@ -144,7 +146,6 @@ Social-Connection uses Cucumber for writing BDD style test cases. Cucumber defin
     `Given I have a REST Client and base url`
 
     `When I send a GET all person request to URL "/api/social/1.0/person" with accept header "application/json"`
-
 
     `Then I should get list of Persons as JSON response with status 200`
 
