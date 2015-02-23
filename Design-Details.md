@@ -36,7 +36,7 @@ Repositories encapsulates data storage logic i.e. CRUD. There are two implementa
 
 Implementation to be used is decided by Spring profile. Use `-Dsocial.connection.profile=Neo4j or Graph` for switching between the implementation during server start-up. See `WebAppConfig `class
 
-MOdel
+![Repositories](http://s17.postimg.org/g75y1xvun/repostories.png)
 
 **Neo4j Repository Implementation**
 
@@ -60,7 +60,7 @@ Below are the classes to see
 
 Below is the model diagram.
 
-DIAGRAM
+![Graph](http://s9.postimg.org/ldl6jk6fj/Graph.png)
 
 ### socialconnection-services
 
@@ -72,6 +72,8 @@ This layer is capable of throwing following exceptions to the caller
 * PersonServiceException, wraps underlying layer exception
 
 ### socialconnection-web
+
+![Web](http://s1.postimg.org/adaj6i333/web.png)
 
 This is an Adapter layer which exposes business logic as REST APIs. Spring MVC framework is used to expose beans as REST web-services. All view transfer object resides in this module.
 
@@ -128,7 +130,7 @@ Social-Connection application uses Groovy's [Spock](https://code.google.com/p/sp
 
 Functional test cases is used on API level. For testing application through Adapters interfaces like REST web services, UAT test cases are written. It runs on actual software and using the same way as end user would use it after release. Social-Connection application use BDD style UAT test cases. As per Domain driven design, the complexity always reside in domain and domain scenario should be transform into working Acceptance test.
 
-Social-Connection uses Cucumber for writing BDD style test cases. Cucumber defines test cases in simple English. UAT test case use Spring's RestTemplate to invoke Social-Connection REST web services. UAT test cases runs on actual environment and has a per-requisite of running and deploying application before testing. For achieving the same, Dev-Ops tools like Vagrant. Social-Connection uses Gradle build tool for running UAT test case. Following is the snippet of feature file
+Social-Connection uses Cucumber for writing BDD style test cases. Cucumber defines test cases in simple English. UAT test case use Spring's RestTemplate to invoke Social-Connection REST web services. UAT test cases runs on actual environment and has a per-requisite of running and deploying application before testing. For achieving the same, Dev-Ops tools like Vagrant is used. Social-Connection uses Gradle build tool for running UAT test case. Following is the snippet of feature file
 
 `#`
 `Feature: Social Connection UAT positive cases`
