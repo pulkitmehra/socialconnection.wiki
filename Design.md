@@ -40,7 +40,7 @@ Implementation to be used is decided by Spring profile. Use `-Dsocial.connection
 
 **Neo4j Repository Implementation**
 
-Social-Connection use Neo4j, which is an open source big data technology. It is solution for densely linked data scenarios. Social-Connection uses Neo4j Spring data project. Spring provides `Neo4jTemplate`, which is an abstraction over Neo4j CRUD operations and transactions. Neo4j has SQL like Cypher language, for traversing graph. See `Neo4jPersonRepository `class. Also see, `PersonRepositoryConfig `class which initialize and binds Neo4j DB and Neo4j template into context.
+Social-Connection use Neo4j, which is an open source big data technology. It is solution for densely linked data scenarios. Social-Connection uses Neo4j Spring data project. Spring provides `Neo4jTemplate`, which is an abstraction over Neo4j CRUD operations and transactions. Neo4j has SQL like Cypher language, for traversing graph. See `Neo4jPersonRepository `class. Also see, `PersonRepositoryConfig `class, which initialize and binds Neo4j DB and Neo4j template into context.
 
 Below is the sample cypher for finding path between two given persons
 
@@ -64,11 +64,11 @@ Below is the model diagram.
 
 ### socialconnection-services
 
-A service facade which abstracts repositories.All the business logic reside in this layer. This layer also manages transaction and validation. See `PersonServiceImpl`
+A service facade which abstracts repositories. All the business logic reside in this layer. This layer also manages transaction and validation. See `PersonServiceImpl`
 
 This layer is capable of throwing following exceptions to the caller
 
-* UnknownPersonException, if give name does not exist in the system
+* UnknownPersonException, if given name does not exist in the system
 * PersonServiceException, wraps underlying layer exception
 
 ### socialconnection-web
